@@ -65,15 +65,15 @@
         <p class="col-label">AX — 현장 업무에 AI·자동화 붙이기</p>
 
         <article class="card reveal">
-          <h3>Claude Code 보안 플러그인</h3>
+          <h3>Claude Code 플러그인 검토 도구</h3>
           <p class="when">개인 · 2026.12 ~ 개발 중</p>
-          <p>AI 코딩 도구가 악성 문서나 패키지에 속더라도, 실제 피해로 이어지는 마지막 동작을 막는 플러그인을 만들고 있습니다.</p>
+          <p>처음 보는 플러그인을 설치하거나 업데이트하기 전에, 사용자가 따로 부탁하지 않아도 Claude가 먼저 살펴보게 하는 도구입니다.</p>
           <ul>
-            <li>비밀 키 유출, 자동 실행되는 곳에 코드 심기, 되돌릴 수 없는 삭제를 실행 직전에 막거나 한 번 물어봄</li>
-            <li>글자 비교 대신 명령의 구조와 실제 경로를 분석해 판단</li>
-            <li>공격 사례를 먼저 조사하고, 격리된 환경에서 재현해 가며 설계</li>
+            <li>설치 명령을 훅이 한 번 멈추면, 스킬이 실제 공격 사례를 힌트로 검토를 진행</li>
+            <li>업데이트는 지난 버전과 비교해 추가·수정된 부분을 확인</li>
+            <li>어디부터 볼지 알려 주는 정적 분석 도구로, 큰 플러그인 2개에서 새로 읽는 토큰을 <span class="num">25~52%</span> 줄임</li>
           </ul>
-          <ul class="tags"><li>Node.js</li><li>Claude Code 훅</li><li>Docker</li></ul>
+          <ul class="tags"><li>Node.js</li><li>Claude Code 훅·스킬</li><li>정적 분석</li></ul>
         </article>
 
         <article class="card reveal">
