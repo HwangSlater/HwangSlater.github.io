@@ -147,7 +147,8 @@
   .lit .w { transition: opacity 0.35s linear; }
   .lit mark { transition: background-size 0.5s var(--glide); }
   .js .lit.by-scroll .w { opacity: 0.62; }
-  @media (max-width: 47.99rem) { .js .lit.by-scroll .w { opacity: 0.76; } }
+  /* 1376px 보다 좁으면 이 글이 18.66px 아래로 작아져 대비가 4.5 는 되어야 읽힌다 */
+  @media (max-width: 85.99rem) { .js .lit.by-scroll .w { opacity: 0.76; } }
   .js .lit.by-scroll .w.on { opacity: 1; }
   .js .lit.by-scroll mark:not(.on) { background-size: 0 42%; }
 }

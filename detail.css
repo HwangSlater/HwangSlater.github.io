@@ -8,7 +8,7 @@
 .detail[open] { display: grid; grid-template: minmax(0, 1fr) / 46fr 54fr; }
 .detail .face { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: clip; container-type: inline-size; background: var(--k); color: var(--on); }
 .detail .face .head { padding: 2.75rem 2.75rem 0; }
-.detail h2 { margin: 0; font: 900 clamp(1.75rem, 2.7vw, 2.5rem)/1.2 var(--f-heading); letter-spacing: -0.02em; text-wrap: balance; }
+.detail h2 { margin: 0; font: 900 clamp(1.75rem, 2.7vw * var(--scale), 2.5rem)/1.2 var(--f-heading); letter-spacing: -0.02em; text-wrap: balance; }
 .detail .slot { min-height: 20rem; margin-top: 2rem; --p-card: 2.75rem; }
 .detail .text { overflow-y: auto; overscroll-behavior: contain; padding: 4.75rem 3.25rem 3rem; }
 .detail .text > p:first-child { margin-top: 0; font-size: var(--t-detail); font-weight: 700; line-height: 1.7; text-wrap: pretty; }
@@ -20,10 +20,10 @@
 .facts .nb { white-space: nowrap; }
 .detail .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; margin: 1.5rem 0 0; }
 .detail .next { margin: 2rem 0 0; }
-.detail .next button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-align: left; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; cursor: pointer; min-height: 2.75rem; }
+.detail .next button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-align: left; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; cursor: pointer; min-height: var(--h-tap); }
 .detail .close {
-  display: inline-flex; align-items: center; gap: 0.25rem; position: absolute; top: 1.25rem; right: 1.75rem; z-index: 5; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.5rem;
-  border: 0; background: var(--c-surface); color: var(--c-text); font: 800 1rem/1 var(--f-body); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.25rem; position: absolute; top: 1.25rem; right: 1.75rem; z-index: 5; min-width: var(--h-tap); min-height: var(--h-tap); padding: 0 0.5rem;
+  border: 0; background: var(--c-surface); color: var(--c-text); font: 800 var(--t-nav)/1 var(--f-body); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; cursor: pointer;
 }
 /* 상세에서는 그림이 세로로 길어지므로 줄 간격과 조각을 키워 자리를 채운다 */
 @media (min-width: 60rem) {
@@ -41,13 +41,14 @@
   .detail .p-bid .why { font-size: var(--t-pic); }
   .detail .p-bid .ring { width: 15.5rem; height: 4.125rem; }
   .detail .p-office .docs { left: calc(var(--p-card) + 0.5rem); top: 21rem; width: 15.5rem; height: 11.5rem; rotate: -2deg; }
-  .detail .p-office .terms { visibility: visible; left: 55%; top: 20.5rem; width: 50%; height: 13rem; padding-right: 2rem; rotate: 2deg; }
+  .detail .p-office .terms { visibility: visible; left: 55%; top: 20.5rem; width: 50%; height: 13rem; padding-right: 2.75rem; rotate: 2deg; }
   .detail .p-habit .sheet { padding: 1.75rem 1.75rem 0; }
   .detail .p-habit p { margin-bottom: 1.75rem; font-size: var(--t-detail); }
   .detail .p-habit .ax { margin-bottom: 3.25rem; font-size: var(--t-note); }
   .detail .p-habit .ax small { visibility: visible; margin-top: 0.125rem; }
 }
-@media (min-width: 60rem) and (min-height: 52rem) {
+/* 창이 세로로 넉넉할 때(화면 높이 708px 부터) */
+@media (min-width: 60rem) and (min-height: 44.25rem) {
   .detail .p-fit { --lh: 4.125rem; }
   .detail .p-bid .sheet { --rh: 4.5rem; }
   .detail .p-bid .ring { height: 4.875rem; }

@@ -27,10 +27,10 @@
 .p-sec .cmd { padding: 0 1.125rem; white-space: nowrap; }
 .p-sec .cmd span { display: inline-block; vertical-align: bottom; overflow: hidden; }
 .p-sec .cmd i { display: inline-block; width: 0.5rem; height: 1rem; margin-left: 0.125rem; vertical-align: text-bottom; background: currentColor; opacity: 0; }
-.p-sec .stop { margin: 0.75rem 0 0.875rem; padding: 0.5rem 1.125rem; background: var(--c-hl); color: var(--c-text); font: 800 0.9375rem/1.4 var(--f-body); }
+.p-sec .stop { margin: 0.75rem 0 0.875rem; padding: 0.5rem 1.125rem; background: var(--c-hl); color: var(--c-text); font: 800 var(--t-small)/1.4 var(--f-body); }
 .p-sec .file { padding: 0.375rem 1.125rem 0; font-weight: 700; }
 .p-sec .ln { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; position: relative; isolation: isolate; padding: 0.125rem 1.125rem 0.125rem 2rem; white-space: nowrap; }
-.p-sec .ln em { font: 800 0.8125rem/1.5 var(--f-body); }
+.p-sec .ln em { font: 800 var(--t-pic-s)/1.5 var(--f-body); }
 .p-sec .hit { color: var(--c-text); font-weight: 700; }
 .p-sec .hit::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c-hit); transform-origin: left; }
 
@@ -127,9 +127,9 @@
 /* 로고는 줄에 자리가 있을 때만: 좁으면 글자만, 조금 넓으면 로고 셋, 넉넉하면 넷 */
 .p-fit .read { container: read / inline-size; }
 .p-fit .read span { display: flex; align-items: center; gap: 0.25rem; }
-.p-fit .read .ic { --s-ic: 1.1em; display: none; }
-@container read (min-width: 18.75rem) { .p-fit .read span:not(:last-child) .ic { display: block; } }
-@container read (min-width: 21.5rem) { .p-fit .read span { gap: 0.3125rem; } .p-fit .read .ic { --s-ic: 1.25em; display: block; } }
+.p-fit .read .ic { --s-ic: 14px; display: none; }
+@container read (min-width: 284px) { .p-fit .read span:not(:last-child) .ic { display: block; } }
+@container read (min-width: 326px) { .p-fit .read span { gap: 0.3125rem; } .p-fit .read .ic { --s-ic: var(--s-ic-s); display: block; } }
 .p-fit .base { left: var(--p-card); right: var(--p-card); top: 2.125rem; height: calc(2.875rem + var(--lh) * 5 + 0.625rem); padding: 0.75rem 1.125rem; font-size: var(--t-note); }
 /* 고른 이유: 자리가 날 때만 오른쪽에 */
 .p-fit .base { display: grid; grid-template: 2.125rem / 1fr auto; grid-auto-rows: var(--lh); }
@@ -141,10 +141,10 @@
 .p-fit .keep li { width: fit-content; height: var(--lh); margin-left: 0.625rem; padding: 0 0.875rem 0 0.5rem; display: flex; align-items: center; gap: 0.625rem; background: var(--c-surface); color: var(--c-text); font-weight: 700; white-space: nowrap; border-radius: calc(var(--r-sheet) * 0.6); }
 .p-fit .keep i { width: 2.375rem; font-style: normal; font-weight: 800; text-align: center; color: var(--c-text); }
 .p-fit .t1 { background: var(--w-1); } .p-fit .t2 { background: var(--w-2); } .p-fit .t3 { background: var(--k-bid); }
-.p-fit .drop span { position: absolute; z-index: 1; padding: 0.3125rem 0.75rem; background: var(--k-chip); color: var(--on); white-space: nowrap; border-radius: calc(var(--r-sheet) * 0.6); }
+.p-fit .drop span { position: absolute; z-index: 1; padding: 0.3125rem 0.75rem; background: var(--k-chip); color: var(--on); font-size: var(--t-pic-s); white-space: nowrap; border-radius: calc(var(--r-sheet) * 0.6); }
 .p-fit .drop em { margin-left: 0.25rem; font-style: normal; font-weight: 800; }
 .p-fit .drop .d1 { left: 3%; bottom: 0.375rem; rotate: -7deg; }
-.p-fit .drop .d2 { left: 35%; bottom: -0.375rem; rotate: 4deg; }
+.p-fit .drop .d2 { left: 34%; bottom: -0.375rem; rotate: 4deg; }
 .p-fit .drop .d3 { right: 1%; bottom: 0.5rem; rotate: -9deg; }
 .p-fit .drop .d4 { left: 16%; bottom: 2.125rem; rotate: 9deg; }
 .p-fit .drop .d5 { right: 6%; bottom: 2.375rem; rotate: -5deg; }
@@ -163,21 +163,28 @@
 .p-habit .ax i { position: absolute; z-index: 1; left: calc(var(--v) * 1%); bottom: 0.125rem; width: 0.875rem; height: 0.875rem; margin-left: -0.4375rem; border-radius: 50%; background: var(--c-accent); }
 
 /* 카드가 넓을 때 */
-@container (min-width: 28rem) {
+@container (min-width: 30rem) {
   .p-fit { --lh: 2.5rem; }
 }
 @container (min-width: 36rem) {
+  .work .slot:has(.p-habit) { min-height: 26.5rem; }
   .p-habit .ax { margin-bottom: 2.125rem; }
   .p-habit .ax small { visibility: visible; }
 }
 /* 카드가 조금 좁을 때(1024px 안팎) */
 @container (max-width: 42rem) {
   .p-bid .sheet { font-size: var(--t-pic-s); }
-  .p-bid .r { grid-template-columns: 2.5rem minmax(0, 1fr) 2.25rem 9.25rem; gap: 0 0.5rem; }
+  .p-bid .r { grid-template-columns: 2.5rem minmax(0, 1fr) 2.25rem 9.75rem; gap: 0 0.5rem; }
   .p-bid .ring { left: 2.25rem; width: 12.75rem; }
   .p-office .tb { width: 62%; padding-inline: 1rem; font-size: var(--t-pic-s); }
+  .p-office .tr { grid-template-columns: 4.75rem 1.1fr 1fr; }
   .p-office .docs { left: 70.5%; }
-  .p-office .terms { left: 69.5%; }
+  .p-office .terms { left: 69.5%; padding-right: 6rem; }
+}
+/* 1024px 안팎: 검사한 문서 세 장이 카드 끝에서 잘리지 않게 */
+@container (min-width: 36.01rem) and (max-width: 42rem) {
+  .p-office .pages { gap: 0.375rem; }
+  .p-office .pg svg { width: 2.75rem; height: 3.625rem; }
 }
 /* 좁은 카드 폭(휴대폰) */
 @container (max-width: 36rem) {
@@ -188,7 +195,7 @@
   .p-office .sheet { box-shadow: 0 0 0 0.5rem var(--k); }
 .p-office .tb { width: auto; right: 0; border-radius: var(--r-sheet) 0 0 0; }
   .p-office .tb { padding-inline: 1rem; font-size: var(--t-pic-s); }
-  .p-office .tr { grid-template-columns: 4rem 1.25fr 1fr; gap: 0 0.5rem; height: 2.125rem; }
+  .p-office .tr { grid-template-columns: 4.25rem 1.2fr 1fr; gap: 0 0.5rem; height: 2.125rem; }
   .p-office .docs { left: 30%; top: 15.25rem; width: 17rem; height: 12rem; }
   .p-office .terms { visibility: hidden; }
   /* 디자인 스킬: 참고 사이트 셋을 위에 한 줄로 */
@@ -198,7 +205,7 @@
   .p-ui .mh { translate: -40% 0; font-size: 8cqi; }
   .p-ui .mc { top: calc(2.5rem + 8cqi * 2.28 + 2.5rem); }
 }
-@container (max-width: 26rem) {
+@container (max-width: 27.5rem) {
   .work .slot:has(.p-habit) { min-height: 24.75rem; }
   .work .slot:has(.p-fit) { min-height: 22.5rem; }
   .p-habit .says { flex-wrap: nowrap; gap: 0.375rem; white-space: nowrap; }
@@ -210,6 +217,10 @@
   .p-fit .drop .d3 { right: 2%; bottom: 0.25rem; rotate: -6deg; }
   .p-fit .drop .d4 { left: 3%; bottom: 3rem; rotate: 5deg; }
   .p-fit .drop .d5 { right: 4%; bottom: 2.875rem; }
+}
+/* 가장 좁은 두 단(1024px 안팎): 코드 줄의 표시가 종이 밖으로 나가지 않게. 휴대폰은 자리가 있어 그대로 둔다 */
+@media (min-width: 48rem) {
+  @container (max-width: 24rem) { .p-sec .ln { gap: 0.5rem; padding-inline: 1.5rem 0.75rem; } }
 }
 @container (max-width: 28rem) {
   .p-daymo .phone { width: 12.5rem; }
