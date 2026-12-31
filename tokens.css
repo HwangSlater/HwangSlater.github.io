@@ -6,8 +6,8 @@
   --f-code: "D2Coding", Consolas, monospace;
 
   /* 글자 크기 — 괄호는 바탕의 1280px 값 */
-  --t-hero: clamp(2.75rem, 9vw, 8.5rem);        /* 114.5px */
-  --t-big: clamp(2.125rem, 7.2vw, 6.75rem);     /* 114.5px 한 단어 → 우리는 두 줄 */
+  --t-hero: clamp(2.5rem, 7.6vw, 7.1875rem);    /* 114.5px → 우리는 97px, 1513px 부터 115px */
+  --t-big: clamp(2rem, 6.1vw, 5.75rem);         /* 114.5px 한 단어 → 우리는 두 줄이라 78px */
   --t-card: clamp(1.75rem, 2.9vw, 2.75rem);     /* 39.5px */
   --t-lead: clamp(1.0625rem, 1.6vw, 1.5rem);    /* 20.4px */
   --t-body: 1.0625rem;
@@ -41,6 +41,9 @@
   --d-hover: 0.5s;
   --d-in: 0.8s;
 }
+
+/* 휴대폰: 큰 제목 두 가지는 화면 폭을 따라간다 */
+@media (max-width: 47.99rem) { :root { --t-hero: 10.4vw; --t-big: 8.2vw; } }
 
 /* 색 — Color Hunt 2d4059 ea5455 f07b3f ffd460 에서. 빨강은 글자로 읽히게 진하게 낮췄다 */
 :root {

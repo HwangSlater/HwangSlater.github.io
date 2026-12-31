@@ -154,10 +154,8 @@ img, svg { display: block; }
   .bar { display: flex; justify-content: center; padding-inline: 0.25rem; height: 3.75rem; }
   .bar .me, .bar .mail { display: none; }
   .bar a { padding-inline: 0.5rem; font-size: var(--t-small); }
-  .hero h1 { font-size: 12vw; }
   .note { font-size: var(--t-small); }
   .note a { padding: 0.875rem 0.875rem 1rem; }
   .note .a { font-size: var(--t-note); }
-  .way h2 { font-size: 9.2vw; }
   .work .sum { text-wrap: pretty; }
 }
