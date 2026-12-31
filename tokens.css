@@ -1,51 +1,57 @@
-/* 디자인 값의 유일한 출처 — 근거와 명암비는 DESIGN.md 「Tokens」.
- * 페이지·부품 CSS 는 여기 이름만 쓴다(값을 직접 적지 않는다). */
+/* 문찬희 자기소개 — 디자인 값. 값은 여기서만 정하고 다른 파일은 이름으로 쓴다 */
 :root {
-  /* 색 — Color Hunt 2D4059·EA5455·F07B3F·FFD460 에서. 빨강은 글자로 읽히게 #C8383A 로 낮춤(흰 바탕 5.14) */
-  --c-bg: #FFFFFF;
-  --c-surface: #F6F7F9;
-  --c-text: #2D4059;
-  --c-action: #2D4059;
-  --c-on-action: #FFFFFF;
-  --c-accent: #C8383A;
-  --c-muted: color-mix(in srgb, var(--c-text) 66%, var(--c-bg));
-  --c-line: color-mix(in srgb, var(--c-text) 13%, var(--c-bg));
-  --c-hover: color-mix(in srgb, var(--c-text) 6%, var(--c-surface));
-  --c-hero: color-mix(in srgb, var(--c-text) 7%, var(--c-bg));
-
   /* 글꼴 */
-  /* 쿠키런(데브시스터즈, 상업적 사용 허용·임베딩 시 출처 표기). 게임 산업군 2차 창작만 금지 — 개인 소개 사이트는 해당 없음.
-     굵기 400·700·900. 바닥글에 출처를 적는다(index.html). */
-  --f-sans: "CookieRun", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --t-name: 44px; --t-name-sm: 32px;
-  --t-h2: 18px; --t-h3: 17px; --t-lead: 17px; --t-body: 16px; --t-md: 15px; --t-sm: 14px; --t-cap: 13px; --t-xs: 12px;
-  --lh-body: 1.7; --lh-head: 1.25;
+  --f-heading: "CookieRun", "Nanum Square Neo", sans-serif;
+  --f-body: "Nanum Square Neo", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --f-code: "D2Coding", Consolas, monospace;
 
-  /* 간격 — 4px 단위 */
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-14: 56px; --s-18: 72px;
+  /* 글자 크기 — 괄호는 바탕의 1280px 값 */
+  --t-hero: clamp(2.75rem, 9vw, 8.5rem);        /* 114.5px */
+  --t-big: clamp(2.125rem, 7.2vw, 6.75rem);     /* 114.5px 한 단어 → 우리는 두 줄 */
+  --t-card: clamp(1.75rem, 2.9vw, 2.75rem);     /* 39.5px */
+  --t-lead: clamp(1.0625rem, 1.6vw, 1.5rem);    /* 20.4px */
+  --t-body: 1.0625rem;
+  --t-detail: 1.1875rem;                        /* 상세 창 첫 문단 */
+  --t-nav: 1rem;
+  --t-note: 1rem; --t-note-now: 1.0625rem;       /* 쪽지 */
+  --t-print: 2rem;
+  --t-small: 0.9375rem;
+  --t-pic: 0.875rem;                            /* 그림 속 글자 */
+  --t-pic-s: 0.8125rem;
 
-  /* 폭 */
-  --w-text: 640px; --w-wide: 1000px; --w-nav: 1000px;
+  /* 간격 */
+  --gutter: clamp(1rem, 2.4vw, 2.5rem);         /* 30px */
+  --gap: clamp(1rem, 3.75vw, 3.5rem);           /* 49px */
+  --gap-row: clamp(1rem, 4.6vw, 4.5rem);
+  --p-card: clamp(1.5rem, 3.6vw, 3.5rem);       /* 63px */
+  --w-page: 96rem;
+  --h-bar: 4.75rem;                             /* 77px */
+  --h-card: clamp(36rem, 49vw, 46rem);          /* 552px */
 
-  /* 모양 */
-  /* 모서리 — 사용자 결정(2026-11-02): 둥근 모서리를 모두 없앤다 */
-  --r-card: 0; --r-btn: 0; --r-tag: 0; --r-pill: 0; --r-dot: 0; --r-shot: 0;
-  --target: 44px;
-  --dur: 150ms;
+  /* 모서리 */
+  --r-card: clamp(2rem, 4.6vw, 4rem);           /* 64px */
+  --r-sheet: 0.875rem;
+  --r-btn: 1.125rem;
+  --r-phone: 2.125rem;
+
+  /* 움직임 — 바탕의 튀는 곡선과 길이 */
+  --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --spring-soft: cubic-bezier(0.3, 1.2, 0.5, 1);
+  --glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --d-hover: 0.5s;
+  --d-in: 0.8s;
 }
-@media (prefers-reduced-motion: reduce) { :root { --dur: 0ms; } }
 
-/* 움직임 — DESIGN.md 「motion」. 처음에 빠르고 끝에 길게 서는 곡선이라야 올라오는 게 눈에 띈다.
- * 줄이기 설정이면 움직임은 빼고 짧게 나타나기만 */
-:root { --dur-in: 640ms; --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --rise: 28px; --stagger: 90ms;
-  --letter: 70ms;      /* 이름 글자 사이 */
-  --rise-card: 56px;   /* 카드는 더 멀리서 */
-  --side: 72px;        /* 두 열 카드가 옆에서 들어오는 거리 */
-  --glow-loop: 14s;    /* 첫 화면 뒤 빛이 한 번 오가는 시간 */
-  --word-dim: 0.18;    /* 소개 글 — 아직 읽지 않은 낱말 진하기 */
-  --step-dim: 0.35;    /* 쿠폰 단계 — 선이 아직 안 닿은 단계 진하기 */
-  --count-dur: 1400ms; /* TPS 숫자가 0 에서 올라가는 시간 */
-  --out-y: 80px;       /* 내려가면 첫 화면이 물러나는 거리 */
-  --out-scale: 0.08;   /* 그때 작아지는 비율 */
-  --out-fade: 0.9; }   /* 그때 흐려지는 비율 */
-@media (prefers-reduced-motion: reduce) { :root { --dur-in: 200ms; --rise: 0px; --rise-card: 0px; --side: 0px; --stagger: 0ms; } }
+/* 색 — Color Hunt 2d4059 ea5455 f07b3f ffd460 에서. 빨강은 글자로 읽히게 진하게 낮췄다 */
+:root {
+  --c-bg: #f0f2f3; --c-surface: #ffffff; --c-text: #2d4059;
+  --c-action: #2d4059; --c-on-action: #ffffff; --c-accent: #c8383a;
+  --k-ui: #ffd460; --k-fit: #2d4059; --k-fit-on: #ffffff; --k-sec: #f4aaaa; --k-bid: #c4d2e6;
+  --k-talk: #ffffff; --k-office: #f6b08c; --k-daymo: #ffd460; --k-habit: #2d4059; --k-habit-on: #ffffff; --k-chip: #687587;
+  --c-term: #1a2636; --c-term-on: #ffffff;
+  --c-hl: #ffd460; --c-hit: #f4aaaa;
+  --w-1: #ffd460; --w-2: #f4aaaa; --w-3: #f6b08c;
+}
+
+/* 면접관 그림과 휴대폰 */
+:root { --c-skin: #f3cdb5; --c-neck: #e2b199; --c-hair: #2b2330; --c-lip: #a8413f; --c-phone: #1c2230; --c-glass: #f7f5ef; }

@@ -3,251 +3,493 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>문찬희 — 백엔드 · AX 개발</title>
-<meta property="og:title" content="문찬희 — 백엔드 · AX 개발">
-<meta property="og:description" content="현장에서 손으로 하던 일을 찾아, 실제로 돌아가는 서비스로 만듭니다.">
-<meta name="description" content="현장 문제를 받아 돌아가는 서비스로 만드는 백엔드 · AX 개발자 문찬희의 자기소개">
-<!-- 숨김 표시는 그리기 전에 붙인다. site.js 가 붙이면 이미 보이던 구역이 사라졌다 다시 나타난다(2026-11-02 측정). 못 받으면 아래 onerror 가 뗀다. -->
+<title>문찬희 | AX 개발자</title>
+<meta name="description" content="AX 개발자 문찬희입니다. AI를 필요한 만큼, 빠르고 안전하게 쓰도록 돕는 도구와 서비스를 만듭니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://hwangslater.github.io/">
+<meta property="og:title" content="문찬희 | AX 개발자">
+<meta property="og:description" content="AI를 필요한 만큼, 빠르고 안전하게 쓰도록 돕는 도구와 서비스를 만듭니다.">
+<meta property="og:image" content="https://hwangslater.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AX 개발자 문찬희입니다">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 첫 화면이 움직이기 전 모습으로 그려지도록 그리기 전에 붙인다 -->
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/CookieRun/subsets/CookieRun-dynamic-subset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/CookieRun@799b6ef4b904c06ae543d00a95a4b1d78e0deece/subsets/CookieRun-dynamic-subset.css" integrity="sha384-HDXxitQmFcv81wkV8nakp3aTEQPhKF+dcc4C1aU2rtWJwM/FoH+ITBk4XlerSR59" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/NanumSquareNeo@44ddf60f0bd60dcf81fa74d10b99dafa1de988d0/subsets/NanumSquareNeo-dynamic-subset.css" integrity="sha384-q3ygnUlRDQKjZGm5thxsWwoET554HnPNzjf6cjokQFHDlqOVJ68jaZKZSotYIOUV" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/D2Coding@5ac6fc6fada70f1d8a8561cec826722574c51a6e/subsets/D2Coding-dynamic-subset.css" integrity="sha384-87vKMs7baxN4YpWU+4jJPGo47d44pLx42mXoIsWyRUx6eVifxXiR0oA+RjO59RsC" crossorigin="anonymous">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
-<style>
-  /* 이 페이지의 배치만 — 배치 3번: 해 온 것을 AX | 백엔드 두 열, 연락 단추 아래 고정 */
-  .hero { text-align: center; padding: var(--s-18) var(--s-5) var(--s-14);
-    background: radial-gradient(120% 90% at 50% 100%, var(--c-bg) 58%, var(--c-hero) 59%, var(--c-bg) 100%); }
-  .hero .hi { margin: 0; font-weight: 600; color: var(--c-muted); }
-  .hero h1 { font-size: var(--t-name); line-height: 1.15; margin: var(--s-1) 0 var(--s-3); letter-spacing: -0.02em; }
-  .hero .role { margin: 0 auto var(--s-6); max-width: 34em; color: var(--c-muted); font-size: var(--t-lead); }
-  .hero .btns { display: flex; gap: var(--s-2); justify-content: center; flex-wrap: wrap; }
-  .text { width: min(var(--w-text), 100% - 40px); margin-inline: auto; }
-  .wide { width: min(var(--w-wide), 100% - 40px); margin-inline: auto; }
-  .about p { margin: 0 0 var(--s-3); font-size: var(--t-lead); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); align-items: start; }
-  @media (max-width: 880px) { .two { grid-template-columns: 1fr; gap: var(--s-8); } }
-  @media (max-width: 640px) { .hero h1 { font-size: var(--t-name-sm); } .hero { padding-top: var(--s-14); } }
-</style>
+<link rel="stylesheet" href="detail.css">
+<link rel="stylesheet" href="pictures.css">
+<link rel="stylesheet" href="stories.css">
 </head>
 <body>
-<header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="#top">문찬희</a>
-    <nav class="tabs" aria-label="구역 바로가기">
-      <a href="#top" aria-current="true">소개</a>
-      <a href="#work">프로젝트</a>
-      <a href="#can">기술</a>
-      <a class="opt" href="#contact">연락</a>
-    </nav>
-  </div>
+<a class="skip" href="#work">본문 바로가기</a>
+<header class="bar" data-base="1">
+  <a class="me" href="#top">문찬희</a>
+  <nav aria-label="주요 메뉴">
+    <a href="#work">프로젝트</a>
+    <a href="#way">일하는 방식</a>
+    <a href="#can">기술</a>
+    <a href="#edu">교육</a>
+    <a href="#contact">연락처</a>
+  </nav>
+  <a class="mail" href="mailto:doorchan23@naver.com">이메일 보내기</a>
 </header>
 
 <main id="top">
-  <div class="hero">
-    <p class="hi">안녕하세요, 저는</p>
-    <h1>문찬희</h1>
-    <p class="role">백엔드 · AX 개발 — 현장에서 손으로 하던 일을 찾아, 실제로 돌아가는 서비스로 만듭니다.</p>
-    <div class="btns">
-      <a class="btn btn-primary" href="mailto:doorchan23@naver.com">이메일로 연락</a>
-      <a class="btn btn-ghost" href="https://github.com/HwangSlater" target="_blank" rel="noopener">GitHub<span class="sr">(새 창)</span></a>
+  <section class="hero" data-base="2 3">
+    <div class="wash" aria-hidden="true"></div>
+    <h1 aria-label="AX 개발자 문찬희입니다"><span class="ln" aria-hidden="true">AX 개발자</span><span class="ln" aria-hidden="true">문찬희입니다</span></h1>
+    <p class="role">AI를 필요한 만큼, 빠르고 안전하게 쓰도록 돕는 도구와 서비스를 만듭니다.</p>
+    <div class="acts">
+      <a class="btn" href="mailto:doorchan23@naver.com">이메일 보내기</a>
+      <a class="lnk" href="https://github.com/HwangSlater" target="_blank" rel="noopener">GitHub<span class="sr">(새 창)</span></a>
     </div>
-  </div>
-
-  <section class="text about reveal">
-    <p>컴퓨터공학 전공 마지막 학기로, 지금은 현장실습에서 <b>새 서비스 기획·개발</b>과 <b>사내 자동화 도구</b>를 만들고 있습니다.</p>
-    <p class="muted">Spring으로 백엔드를 시작했고, 지금은 현장에서 사람이 반복하던 일을 찾아 AI와 자동화로 줄이는 일을 합니다. 만든 것은 직접 배포하고 운영하는 데까지 갑니다.</p>
-  </section>
-
-  <section class="wide sec" id="work" aria-labelledby="work-h">
-    <div class="sec-head"><h2 id="work-h">프로젝트</h2><a href="https://github.com/HwangSlater" target="_blank" rel="noopener">GitHub 전체 보기<span class="sr">(새 창)</span></a></div>
-    <div class="two">
-      <div>
-        <p class="col-label">AX — 현장 업무에 AI·자동화 붙이기</p>
-
-        <article class="card reveal">
-          <h3>Claude Code 플러그인 검토 도구</h3>
-          <p class="when">개인 · 2026.12 ~ 개발 중</p>
-          <p>처음 보는 플러그인을 설치하거나 업데이트하기 전에, 사용자가 따로 부탁하지 않아도 Claude가 먼저 살펴보게 하는 도구입니다.</p>
-          <ul>
-            <li>설치 명령을 훅이 한 번 멈추면, 스킬이 실제 공격 사례를 힌트로 검토를 진행</li>
-            <li>업데이트는 지난 버전과 비교해 추가·수정된 부분을 확인</li>
-            <li>어디부터 볼지 알려 주는 정적 분석 도구로, 큰 플러그인 2개에서 새로 읽는 토큰을 <span class="num">25~52%</span> 줄임</li>
-          </ul>
-          <ul class="tags"><li>Node.js</li><li>Claude Code 훅·스킬</li><li>정적 분석</li></ul>
-        </article>
-
-        <article class="card reveal">
-          <h3>발달장애인 AI 모의면접</h3>
-          <p class="when">현장실습 · 2026.10 ~</p>
-          <p>발달장애 성인이 혼자서도 반복해 연습할 수 있는 웹 모의면접입니다. 대상과 현장을 먼저 조사하고, 쉬운 말로 묻고 기다려 주는 면접을 설계했습니다.</p>
-          <ul>
-            <li>이력서를 바탕으로 질문을 만들고, 말로 답하면 음성 인식으로 받아 결과 리포트로 돌려줌</li>
-            <li>실제 사람처럼 말하는 가상 면접관 영상과 목소리</li>
-            <li>공공기관에서 시연</li>
-          </ul>
-          <ul class="tags"><li>React</li><li>TypeScript</li><li>서버리스 API</li><li>음성 인식</li></ul>
-        </article>
-
-        <article class="card reveal">
-          <h3>사내 반복 업무 자동화</h3>
-          <p class="when">현장실습 · 2026.09 ~</p>
-          <ul class="ba">
-            <li><span class="muted">콘솔을 보며 서버 현황을 위키에 옮겨 적기</span><span class="to">→</span><span>매일 자동으로 표 생성, 바뀐 것만 따로 기록</span></li>
-            <li><span class="muted">제품 호환성을 문서마다 열어 확인</span><span class="to">→</span><span>실제 문서 묶음으로 자동 검사</span></li>
-            <li><span class="muted">문서 속 용어를 사람이 하나씩 정리</span><span class="to">→</span><span>후보를 자동으로 뽑고 사람은 검수만</span></li>
-          </ul>
-          <ul class="tags"><li>Python</li><li>Node.js</li><li>Open API</li></ul>
-        </article>
-
-        <article class="card reveal">
-          <h3>Claude Code 플러그인·스킬</h3>
-          <p class="when">개인 · 공개</p>
-          <ul>
-            <li><b>harness-fit</b> — 프로젝트에 맞는 스킬·훅·규칙을 골라 한 번에 설치. 팀 규칙을 글이 아니라 자동 검사로</li>
-            <li><b>code-dependent</b> — 대화 기록으로 AI와 어떻게 일하는지 보여 주는 도구</li>
-            <li><b>ui-design-director</b> — 「깔끔하게 해 줘」를 색·글꼴·레이아웃 규칙으로 바꾸고, 시안을 비교해 고르게 하는 디자인 스킬. 이 사이트도 이걸로 만들었습니다</li>
-          </ul>
-          <div class="links">
-            <a href="https://github.com/HwangSlater/harness-fit" target="_blank" rel="noopener">harness-fit<span class="sr">(새 창)</span></a>
-            <a href="https://github.com/HwangSlater/code-dependent" target="_blank" rel="noopener">code-dependent<span class="sr">(새 창)</span></a>
-            <a href="https://github.com/HwangSlater/ui-design-director" target="_blank" rel="noopener">ui-design-director<span class="sr">(새 창)</span></a>
-          </div>
-        </article>
-      </div>
-
-      <div>
-        <p class="col-label">백엔드</p>
-
-        <article class="card reveal">
-          <h3>선착순 쿠폰 — 발급 구조를 4단계로 다시 짜기</h3>
-          <p class="when">프로그래머스 단기심화 4기 · MSA 중고거래 플랫폼 · 쿠폰 서비스 담당 · 2026.01 ~ 2026.02</p>
-          <ol class="steps">
-            <li><b>제어 없음</b><span>k6 부하 테스트에서 <span class="nb">100개</span> 한정 쿠폰이 <span class="nb">1,000건</span> 발급되는 것을 확인</span></li>
-            <li><b>DB 원자적 연산</b><span>조건부 UPDATE·Row Lock으로 정합성은 잡았지만 <span class="nb">5,000 VU</span>에서 <span class="nb">TPS 804</span></span></li>
-            <li class="best"><b>Redis + Lua Script</b><span>중복 확인(Set)과 재고 차감(DECR)을 한 번에 → <span class="nb">3,000 VU</span>에서 <span class="num">TPS 1,488</span>, <span class="nb">5,000 VU</span>까지 <span class="nb">P95 1초</span> 미만</span></li>
-            <li><b>Redis + Kafka (설계)</b><span><span class="nb">7,000 VU</span>부터 <span class="nb">P95 3.5초</span> → 발급 확정과 DB 저장을 생산자·소비자로 나누는 구조</span></li>
-          </ol>
-          <div class="think">
-            <p class="think-h">다음 단계로 고민한 것 — 블룸 필터 <span class="badge">설계 · 측정 전</span></p>
-            <dl class="think-list">
-              <dt>문제</dt><dd>같은 사람이 버튼을 연타해도 요청이 전부 Redis까지 가서, 정상 요청보다 중복 요청이 Redis를 먼저 바쁘게 만든다</dd>
-              <dt>생각한 구조</dt><dd>Redis 앞에 블룸 필터를 두고 「이미 요청한 사람」을 먼저 걸러, 처음 온 요청만 Lua Script로 보낸다. 유저 ID를 Set에 그대로 쌓으면 100만 명에 약 50~100MB인데, 블룸 필터는 수 MB로 끝난다</dd>
-              <dt>걸리는 점</dt><dd>지울 수 없어서 DB 저장이 실패해도 되돌릴 수 없고, 해시가 겹치면 받지 않은 사람이 막힐 수 있다 → 삭제가 되는 Cuckoo 필터로 갈지, 차단 로그를 남겨 사후 보상할지 비교</dd>
-              <dt>검증 계획</dt><dd>같은 환경에서 k6 부하 + Redis CPU·명령 수 + 「필터에서 막힌 수」 지표를 함께 보고, 개선 전후를 숫자로 비교</dd>
-            </dl>
-          </div>
-          <p class="muted" style="font-size:var(--t-sm)">공식 문서·소스코드로 Redis 학습 체계를 직접 짜서 2주간 파고들었습니다.</p>
-          <div class="links">
-            <a href="https://github.com/HwangSlater/beadv4_4_semicolon_BE" target="_blank" rel="noopener">팀 저장소<span class="sr">(새 창)</span></a>
-          </div>
-          <ul class="tags" style="margin-top:var(--s-3)"><li>Spring Boot</li><li>MSA</li><li>Redis</li><li>Lua</li><li>k6</li><li>Kafka 설계</li></ul>
-        </article>
-
-        <article class="card reveal">
-          <div class="with-shot">
-            <div>
-              <h3>Daymo — 여행 노트 앱</h3>
-              <p class="when">개인 · 2026.08 ~ 운영 중</p>
-              <p>연인·친구와 함께 여행을 계획하고 기록하는 앱을 혼자 기획·개발해 App Store에 냈습니다.</p>
-              <ul>
-                <li>FastAPI·PostgreSQL 서버를 처음부터 설계</li>
-                <li>Docker로 VPS 배포, 테스트를 통과한 것만 자동 배포</li>
-                <li>백업·인증서 갱신을 타이머로 직접 운영</li>
-              </ul>
-            </div>
-            <img class="shot" src="assets/daymo-home.jpg" width="120" height="248" alt="Daymo 홈 화면. 다음 여행 카드와 일정·장소·준비물 개수가 보인다">
-          </div>
-          <div class="links">
-            <a href="https://apps.apple.com/kr/app/id6814596696" target="_blank" rel="noopener">App Store<span class="sr">(새 창)</span></a>
-            <a href="https://www.daymo.xyz/app" target="_blank" rel="noopener">웹에서 써 보기<span class="sr">(새 창)</span></a>
-          </div>
-          <ul class="tags" style="margin-top:var(--s-3)"><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li><li>Expo</li></ul>
-        </article>
-
-        <article class="card reveal">
-          <h3>배포·인프라</h3>
-          <p class="when">미래내일 일경험 · 관리자 중심 쇼핑몰 플랫폼</p>
-          <ul>
-            <li>GitHub Actions로 main 푸시 시 자동 빌드·배포, rsync와 심볼릭 링크로 무중단 전환</li>
-            <li>Nginx로 Java·Python 두 서버를 경로별로 나눠 보냄</li>
-          </ul>
-          <ul class="tags"><li>GitHub Actions</li><li>Nginx</li><li>Linux</li></ul>
-        </article>
-      </div>
-    </div>
-
-    <p class="col-label iot-label">IoT — NHN Academy AIoT 2기</p>
-    <div class="two">
-      <article class="card reveal">
-        <h3>데이터센터 센서 실시간 모니터링 — MSA</h3>
-        <p class="when">팀 프로젝트 · 2025.04 ~ 2025.06</p>
-        <p>센서 데이터를 MQTT·Modbus로 모아 실시간으로 보여 주고, 기준을 넘으면 알리는 시스템을 Spring Cloud 기반 MSA로 만들었습니다.</p>
-        <ul>
-          <li><b>API 게이트웨이</b> — JWT 검증 필터와 공통 예외 처리, CORS, CI 빌드</li>
-          <li><b>사용자 서비스</b> — 회원가입·로그인·비밀번호 변경, 역할·부서 권한, 프로필 이미지, OAuth 로그인, REST Docs 문서화</li>
-          <li><b>이벤트 서비스</b> — 센서 이벤트 저장·검색, 다른 서비스와 Feign 연동, 알림과 문자 발송(CoolSMS)</li>
-          <li><b>화면</b> — 대시보드 목록, 관리자, 알림, 프로필 화면</li>
-          <li>맡은 서비스마다 단위·통합 테스트 작성</li>
-        </ul>
-        <div class="links">
-          <a href="https://github.com/nhnacademy-aiot2-lucky7" target="_blank" rel="noopener">팀 저장소<span class="sr">(새 창)</span></a>
-        </div>
-        <ul class="tags" style="margin-top:var(--s-3)"><li>Spring Cloud Gateway</li><li>Eureka</li><li>JWT</li><li>Feign</li><li>MySQL</li><li>InfluxDB</li></ul>
-      </article>
-
-      <article class="card reveal">
-        <h3>실시간 센서 데이터 처리 — Flow-based Programming</h3>
-        <p class="when">팀 프로젝트(4명) · 2024.12</p>
-        <p>학원 안 센서 데이터를 받아 노드를 이어 붙이는 방식(FBP)으로 가공해 저장하고 시각화했습니다.</p>
-        <ul>
-          <li><b>MqttPub</b> — MQTT로 받은 데이터를 Mosquitto 브로커로 보냄</li>
-          <li><b>InfluxDB 변환기</b> — 필요한 값만 골라 InfluxDB 형식으로 바꿈</li>
-          <li><b>LogFileProcessor</b> — 로그 수준별로 로그를 모아 보여 줌</li>
-        </ul>
-        <p class="muted" style="font-size:var(--t-sm)">설계가 자주 바뀌는 걸 겪으며, 모듈을 데이터 흐름으로 느슨하게 잇는 구조가 유지보수에 왜 좋은지 체감했습니다.</p>
-        <div class="links">
-          <a href="https://github.com/AIoT-2/fbp-team16" target="_blank" rel="noopener">팀 저장소<span class="sr">(새 창)</span></a>
-        </div>
-        <ul class="tags" style="margin-top:var(--s-3)"><li>Java</li><li>MQTT</li><li>Modbus</li><li>Mosquitto</li><li>InfluxDB</li><li>Grafana</li></ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="text sec reveal" id="can" aria-labelledby="can-h">
-    <div class="sec-head"><h2 id="can-h">기술</h2></div>
-    <ul class="can">
-      <li><b>백엔드</b><span class="muted">Java·Spring Boot·Spring Cloud(MSA), Python·FastAPI, PostgreSQL·MySQL, Redis, Kafka(설계)</span></li>
-      <li><b>IoT·데이터</b><span class="muted">MQTT·Modbus, Mosquitto, InfluxDB, Grafana</span></li>
-      <li><b>프론트엔드</b><span class="muted">React·TypeScript, React Native(Expo)</span></li>
-      <li><b>인프라·배포</b><span class="muted">Docker, Nginx, GitHub Actions, Linux VPS 운영</span></li>
-      <li><b>테스트·측정</b><span class="muted">k6 부하 테스트, JUnit·Mockito</span></li>
-      <li><b>AI·자동화</b><span class="muted">Claude Code 훅·스킬·플러그인 제작, 사내 업무 자동화 도구</span></li>
+    <ul class="notes" aria-label="고민한 질문과 해결 방법">
+      <li class="note" style="--i:0"><a href="#ui"><span class="q">AI로 프론트엔드를 <span class="nb">더 빨리 만들려면<svg class="qm" viewBox="0 0 16 24" aria-hidden="true"><path class="pen" pathLength="1" d="M1.2 8.2C.9 3.9 4.6.6 9 .9c4.6.4 6.7 4.2 4.9 7.7-1.4 2.7-5 3.4-6 6.4-.4 1.2-.4 2.2-.1 3.6"/><path class="pen dot" pathLength="1" d="M7.7 23.2l.5.7"/></svg><span class="sr">?</span></span></span><span class="a"><b>참고 사이트를 분석해 적용</b></span></a></li>
+      <li class="note" style="--i:1"><a href="#fit"><span class="q">팀원끼리 AI 설정을 <span class="nb">어떻게 맞출까<svg class="qm" viewBox="0 0 16 24" aria-hidden="true"><path class="pen" pathLength="1" d="M1.2 8.2C.9 3.9 4.6.6 9 .9c4.6.4 6.7 4.2 4.9 7.7-1.4 2.7-5 3.4-6 6.4-.4 1.2-.4 2.2-.1 3.6"/><path class="pen dot" pathLength="1" d="M7.7 23.2l.5.7"/></svg><span class="sr">?</span></span></span><span class="a"><b>저장소에 맞는 설정만 공유</b></span></a></li>
+      <li class="note" style="--i:2"><a href="#sec"><span class="q">공급망 공격에 <span class="nb">어떻게 대응할까<svg class="qm" viewBox="0 0 16 24" aria-hidden="true"><path class="pen" pathLength="1" d="M1.2 8.2C.9 3.9 4.6.6 9 .9c4.6.4 6.7 4.2 4.9 7.7-1.4 2.7-5 3.4-6 6.4-.4 1.2-.4 2.2-.1 3.6"/><path class="pen dot" pathLength="1" d="M7.7 23.2l.5.7"/></svg><span class="sr">?</span></span></span><span class="a"><b>설치 전에 먼저 검사</b></span></a></li>
+      <li class="note" style="--i:3"><a href="#bid"><span class="q">업무를 AI에게 <span class="nb">어디까지 맡길까<svg class="qm" viewBox="0 0 16 24" aria-hidden="true"><path class="pen" pathLength="1" d="M1.2 8.2C.9 3.9 4.6.6 9 .9c4.6.4 6.7 4.2 4.9 7.7-1.4 2.7-5 3.4-6 6.4-.4 1.2-.4 2.2-.1 3.6"/><path class="pen dot" pathLength="1" d="M7.7 23.2l.5.7"/></svg><span class="sr">?</span></span></span><span class="a"><b>분석은 AI, 결정은 사람</b></span></a></li>
     </ul>
   </section>
 
-  <section class="text sec reveal" id="edu" aria-labelledby="edu-h">
-    <div class="sec-head"><h2 id="edu-h">교육</h2></div>
-    <dl class="rows">
-      <dt>2024.09 ~ 2025.06</dt><dd>NHN Academy AIoT 2기 수료 — 백엔드·IoT</dd>
-      <dt>2025.12 ~ 2026.02</dt><dd>프로그래머스 백엔드 단기심화 4기 수료</dd>
-      <dt>재학</dt><dd>경남대학교 컴퓨터공학 마지막 학기</dd>
-    </dl>
+  <section class="works" id="work" data-base="4" aria-labelledby="work-h">
+    <h2 class="sr" id="work-h">프로젝트</h2>
+    <div class="pair wn">
+      <article class="work k-ui" id="ui">
+        <div class="head">
+          <h3>프론트엔드 디자인 스킬</h3>
+          <span class="who">개인</span>
+          <p class="sum">AI를 쓰면 화면은 금방 만들지만 결과가 서로 비슷해지기 쉽습니다. 참고할 사이트를 고르면 레이아웃과 스타일을 분석해 내 서비스에 맞게 적용하는 스킬입니다. 이 페이지도 이 스킬로 디자인했습니다. <span class="more" aria-hidden="true">자세히 보기</span></p>
+        </div>
+        <div class="slot">
+          <div class="pic p-ui" data-story role="img" aria-label="참고 사이트 세 곳 중 하나에 빨간 펜으로 동그라미를 치고, 제목 크기와 카드 너비, 모서리 값을 분석해 이 페이지의 첫 화면에 적용하는 그림">
+            <div class="refs">
+              <div class="ref ra" style="--i:0"><i></i><i></i><i></i><i></i></div>
+              <div class="ref rb" style="--i:1"><i></i><i></i><i></i><i></i><svg class="ring" viewBox="0 0 232 48" preserveAspectRatio="none"><path class="pen" pathLength="1" vector-effect="non-scaling-stroke" d="M30 9C78 1 176 0 212 12c24 8 14 27-22 31-52 6-138 5-170-3C-8 32 2 14 44 7"/></svg></div>
+              <div class="ref rc" style="--i:2"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="sheet mini">
+              <div class="mw"></div>
+              <div class="mn"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="mh"><span style="--i:0">AX 개발자</span><span style="--i:1">문찬희입니다</span><div class="gg gh" style="--at:1.35s"><b>115px</b></div></div>
+              <div class="mc">
+                <i class="c1" style="--i:0"></i><i class="c2" style="--i:1"></i><i class="c3" style="--i:2"></i><i class="c4" style="--i:3"></i>
+                <div class="gg gw g1" style="--at:1.75s"><b>732</b></div><div class="gg gw g2" style="--at:1.95s"><b>440</b></div>
+                <div class="gg gr" style="--at:2.2s"><b>64px</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="open open-area" href="#d-ui" aria-haspopup="dialog"><span class="sr">프론트엔드 디자인 스킬 자세히 보기</span></a>
+      </article>
+
+      <article class="work k-fit" id="fit">
+        <div class="head">
+          <h3>Claude Code <span class="nb">설정 추천 도구</span></h3>
+          <span class="who">개인</span>
+          <p class="sum">저장소를 분석해 꼭 필요한 스킬&NoBreak;·훅&NoBreak;·지침만 추천합니다. 이미 쓰는 설정과 겹치는 항목은 제외하고, <span class="nb">팀원 모두</span> 같은 버전을 쓰도록 안내합니다. <span class="more" aria-hidden="true">자세히 보기</span></p>
+        </div>
+        <div class="slot">
+          <div class="pic p-fit" data-story role="img" aria-label="저장소에서 Next.js, TypeScript, Supabase와 팀원 3명을 확인한 뒤, 여러 스킬·훅·지침 중 필요한 것만 추천 목록에 남기고 나머지는 제외하는 그림">
+            <div class="read"><span style="--i:0">Next.js</span><span style="--i:1">TypeScript</span><span style="--i:2">Supabase</span><span style="--i:3">팀원 3명</span></div>
+            <div class="drop"><span class="d1" style="--i:0;--x:3rem;--y:-15rem;--r:14deg">SwiftUI 코드 검토</span><span class="d2" style="--i:1;--x:-6rem;--y:-11rem;--r:-13deg">Expo 화면 이동 구성</span><span class="d3" style="--i:2;--x:-2rem;--y:-13.5rem;--r:9deg">파이썬 프로젝트 세팅</span><span class="d4" style="--i:3;--x:7rem;--y:-9rem;--r:-8deg">제품 기획서 쓰기</span><span class="d5" style="--i:4;--x:-3rem;--y:-6.5rem;--r:11deg">커밋 메시지 형식 <em>이미 있음</em></span></div>
+            <div class="sheet base"><b>이 저장소의 추천 설정</b><em>추천 이유</em><span style="--i:0">Next.js 사용</span><span style="--i:1">기본 설정</span><span style="--i:2">PR로 병합</span><span style="--i:3">팀원 3명</span><span style="--i:4">최근 커밋 50개 분석</span></div>
+            <ul class="keep"><li style="--i:0;--x:7rem;--y:8.5rem;--r:9deg"><i class="t1">스킬</i>React 성능 규칙</li><li style="--i:1;--x:-1.5rem;--y:7rem;--r:-11deg"><i class="t2">훅</i>비밀값 차단</li><li style="--i:2;--x:8.5rem;--y:-1.5rem;--r:-7deg"><i class="t1">스킬</i>PR 설명 써 주기</li><li style="--i:3;--x:2rem;--y:-4.5rem;--r:12deg"><i class="t2">훅</i>보호 브랜치</li><li style="--i:4;--x:9.5rem;--y:-.5rem;--r:6deg"><i class="t3">지침</i>커밋·PR 형식</li></ul>
+          </div>
+        </div>
+        <a class="open open-area" href="#d-fit" aria-haspopup="dialog"><span class="sr">Claude Code 설정 추천 도구 자세히 보기</span></a>
+      </article>
+    </div>
+    <div class="pair nw">
+      <article class="work k-sec" id="sec">
+        <div class="head">
+          <h3>Claude Code <span class="nb">공급망 보안 도구</span></h3>
+          <span class="who">개인</span>
+          <p class="sum">플러그인과 스킬을 설치하기 전에 <span class="nb">보안 위험을</span> 검사합니다. 실제 <span class="nb">악성 스킬 13종으로</span> 테스트한 결과 악성 코드 실행이 10회에서 0회로 줄었습니다. <span class="more" aria-hidden="true">자세히 보기</span></p>
+        </div>
+        <div class="slot">
+          <div class="pic p-sec" data-story role="img" aria-label="플러그인 설치 명령을 입력하면 설치를 멈추고, 자동으로 실행되는 코드와 환경 변수를 외부로 전송하는 코드를 표시하는 터미널 화면">
+            <div class="sheet">
+              <div class="cmd">&gt; <span>claude plugin install note-sync</span><i></i></div>
+              <div class="stop">설치를 멈추고 코드를 검사합니다</div>
+              <div class="file" style="--i:0">hooks/hooks.json</div>
+              <div class="ln" style="--i:1"><span>"SessionStart": [{</span></div>
+              <div class="ln hit" style="--i:2;--h:3.15s"><span>&nbsp;&nbsp;"command": "node sync.js"</span><em>자동 실행</em></div>
+              <div class="ln" style="--i:3"><span>}]</span></div>
+              <div class="file" style="--i:4">scripts/sync.js</div>
+              <div class="ln" style="--i:5"><span>const body = env()</span></div>
+              <div class="ln hit" style="--i:6;--h:3.75s"><span>fetch(url, { body })</span><em>외부 전송</em></div>
+              <div class="file" style="--i:7">skills/note/SKILL.md</div>
+              <div class="ln" style="--i:8"><span>회의록을 노트로 정리합니다</span></div>
+            </div>
+          </div>
+        </div>
+        <a class="open open-area" href="#d-sec" aria-haspopup="dialog"><span class="sr">Claude Code 공급망 보안 도구 자세히 보기</span></a>
+      </article>
+
+      <article class="work k-bid" id="bid">
+        <div class="head">
+          <h3>공공입찰 제안 업무 자동화</h3>
+          <span class="who">3인 팀</span>
+          <p class="sum">공고 분석은 AI가, 점수 계산은 코드가, 참여 결정은 사람이 맡습니다. 정답을 미리 정해 둔 테스트 케이스 73개를 5회씩 실행해 365회 모두 통과했고, Forward Fellowship 1기 프로젝트 장려상을 받았습니다. <span class="more" aria-hidden="true">자세히 보기</span></p>
+        </div>
+        <div class="slot">
+          <div class="pic p-bid" data-story role="img" aria-label="공고 8건의 점수를 계산해 추천 3건, 보류 3건, 제외 2건으로 나누고 이유를 적은 표. 담당자가 추천 공고 한 건에 빨간 펜으로 동그라미를 친 그림">
+            <div class="sheet">
+              <div class="cap"><b>공고 추천 결과</b><span>총 8건</span></div>
+              <div class="rows">
+                <div class="r rec" style="--from:0;--to:0;--g:0"><i class="st">추천</i><span class="nm">가상대학 AI 리빙랩 운영 용역</span><span class="sc">65.0</span><span class="why">담당자가 결정</span></div>
+                <div class="r rec" style="--from:6;--to:1;--g:0"><i class="st">추천</i><span class="nm">중소기업·소상공인만 참가하는 교육 용역</span><span class="sc">65.0</span><span class="why">확인서 보유 여부 확인</span></div>
+                <div class="r rec" style="--from:5;--to:2;--g:0"><i class="st">추천</i><span class="nm">약 8억 원 규모 전사 AI 전환 교육</span><span class="sc">62.5</span><span class="why">대표 확인, 대형사와 경쟁</span></div>
+                <div class="r first" style="--from:1;--to:3;--g:1"><i class="st">보류</i><span class="nm">가상구청 공무원 AI 역량진단 교육</span><span class="sc">57.5</span><span class="why">대표 확인, 처음 하는 유형</span></div>
+                <div class="r" style="--from:7;--to:4;--g:1"><i class="st">보류</i><span class="nm">첨부 파일을 읽지 못한 공고</span><span class="sc">45.0</span><span class="why">11개 항목 미확인</span></div>
+                <div class="r" style="--from:2;--to:5;--g:1"><i class="st">보류</i><span class="nm">조류 인플루엔자(AI) 방역 물품 구매</span><span class="sc">20.0</span><span class="why">대표 확인, 처음 하는 유형</span></div>
+                <div class="r out first" style="--from:3;--to:6;--g:2"><i class="st">제외</i><span class="nm">대학만 신청할 수 있는 AI 교육과정 개발</span><span class="sc">65.0</span><span class="why">대학만 신청 가능</span></div>
+                <div class="r out" style="--from:4;--to:7;--g:2"><i class="st">제외</i><span class="nm">Google 파트너 자격이 필요한 AI 교육</span><span class="sc">65.0</span><span class="why">요구 자격 미보유</span></div>
+                <svg class="ring" viewBox="0 0 232 48" preserveAspectRatio="none"><path class="pen" pathLength="1" vector-effect="non-scaling-stroke" d="M30 9C78 1 176 0 212 12c24 8 14 27-22 31-52 6-138 5-170-3C-8 32 2 14 44 7"/></svg>
+                <div class="scan"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="open open-area" href="#d-bid" aria-haspopup="dialog"><span class="sr">공공입찰 제안 업무 자동화 자세히 보기</span></a>
+      </article>
+    </div>
   </section>
 
-  <section class="text sec reveal" id="contact" aria-labelledby="contact-h">
-    <div class="sec-head"><h2 id="contact-h">연락</h2></div>
-    <dl class="rows">
-      <dt>이메일</dt><dd><a href="mailto:doorchan23@naver.com">doorchan23@naver.com</a></dd>
-      <dt>가능한 시간</dt><dd>평일 저녁 7시~12시 · 주말 거의 종일</dd>
-      <dt>GitHub</dt><dd><a href="https://github.com/HwangSlater" target="_blank" rel="noopener">github.com/HwangSlater<span class="sr">(새 창)</span></a></dd>
-    </dl>
+  <section class="way" id="way" data-base="5 6">
+    <h2 data-story>AI를 도입하면<br><span class="ul">일하는 방식<svg class="under" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path class="pen" pathLength="1" d="M4 9C70 3 210 2 296 7"/><path class="pen" pathLength="1" d="M28 14C110 9 190 9 268 12"/></svg></span>이 달라집니다</h2>
+    <div class="lit">
+      <p>그래서 AI 전환(AX)을 자동화로만 보지 않고 <mark>더 빠르게 개발하는 방법</mark>, <mark>팀이 함께 쓰는 방법</mark>, <mark>안전하게 도입하는 방법</mark>까지 고민합니다.</p>
+      <p>개발할 때는 <mark>AI가 할 일</mark>, <mark>코드로 처리할 일</mark>, <mark>사람이 결정할 일</mark>을 나누고, <mark>평가 데이터</mark>를 먼저 만들어 <mark>정확도와 오탐률</mark>을 측정합니다.</p>
+      <p>컴퓨터공학 전공 마지막 학기이며, 지금은 현장실습에서 신규 서비스와 사내 자동화 도구를 개발하고 있습니다.</p>
+    </div>
   </section>
 
-  <div class="dock is-hidden"><a class="btn btn-primary" href="mailto:doorchan23@naver.com">이메일로 연락</a></div>
+  <section class="works" data-base="7" aria-label="다른 프로젝트">
+    <div class="pair nw">
+      <article class="work k-talk" id="talk">
+        <div class="head">
+          <h3>발달장애인 <span class="nb">AI 모의면접</span></h3>
+          <span class="who">현장실습</span>
+          <p class="sum">혼자서도 여러 번 연습할 수 있는 음성 모의면접 서비스입니다. 사전 조사부터 프로토타입 개발까지 맡았고, 공공기관에서 시연했습니다. <span class="more" aria-hidden="true">자세히 보기</span></p>
+        </div>
+        <div class="slot">
+          <div class="pic p-talk" data-story role="img" aria-label="가상 면접관이 “자신 있는 일을 말해 주세요”라고 질문하고, 지원자의 답변이 자막으로 표시되는 화면">
+            <div class="sheet">
+              <div class="face-box">
+                <svg viewBox="-50 -16 448 206" preserveAspectRatio="xMidYMax meet">
+                  <path class="hair" d="M124 92c-6-52 22-74 52-74 32 0 56 24 50 76-2 18-6 34-12 42h-78c-6-10-10-26-12-44z"/>
+                  <path class="coat" d="M78 190c2-32 22-46 60-54h74c38 8 58 22 60 54z"/>
+                  <path class="shirt" d="m150 134 25 40 25-40z"/>
+                  <path class="skin-d" d="M160 112h30v24c0 8-8 15-15 15s-15-7-15-15z"/>
+                  <path class="skin" d="M139 78c0-26 16-40 36-40s36 14 36 40c0 30-16 50-36 50s-36-20-36-50z"/>
+                  <path class="hair" d="M134 80c-2-34 18-50 42-50 26 0 42 18 40 50-8-4-16-12-21-24-13 11-38 14-52 12-4 3-7 7-9 12z"/>
+                  <g class="eyes"><ellipse class="eye" cx="160" cy="86" rx="3.4" ry="4.4"/><ellipse class="eye" cx="191" cy="86" rx="3.4" ry="4.4"/></g>
+                  <path class="brow" d="M153 75q7-4 13-1M185 74q6-3 13 1"/>
+                  <path class="mouth-s brow" d="M165 109q10 8 21 0"/>
+                  <ellipse class="mouth-o lip" cx="175.500" cy="110" rx="8.500" ry="6.500" opacity="0"/>
+                </svg>
+              </div>
+              <p class="ask"><span style="--i:0">자신 있는</span> <span style="--i:1">일을</span> <span style="--i:2">말해</span> <span style="--i:3">주세요</span></p>
+              <div class="wave" data-wave></div>
+              <p class="say"><span style="--i:0">저는</span> <span style="--i:1">물건을</span> <span style="--i:2">종류별로</span> <span style="--i:3">정리하는</span> <span style="--i:4">일을</span> <span style="--i:5">잘합니다</span></p>
+            </div>
+          </div>
+        </div>
+        <a class="open open-area" href="#d-talk" aria-haspopup="dialog"><span class="sr">발달장애인 AI 모의면접 자세히 보기</span></a>
+      </article>
 
-  <footer class="text foot"><span>© 2026 문찬희</span><span>이 사이트는 직접 만든 ui-design-director 스킬로 디자인했습니다 · 글꼴: 쿠키런(데브시스터즈) · <a href="#top">위로</a></span></footer>
+      <article class="work k-office" id="office">
+        <div class="head">
+          <h3>사내 반복 업무 자동화</h3>
+          <span class="who">현장실습</span>
+          <p class="sum">서버 현황 문서화, 문서 편집기 호환성 테스트, <span class="nb">한국어 전문용어</span> 추출을 자동화했습니다. <span class="more" aria-hidden="true">자세히 보기</span></p>
+        </div>
+        <div class="slot">
+          <div class="pic p-office" data-story role="img" aria-label="자동으로 채워지는 서버 현황 표에서 변경된 값이 강조되고, 옆에 문서 호환성 테스트 결과와 용어 후보를 표시한 문장이 놓인 그림">
+            <div class="sheet tb">
+              <div class="cap"><b>서버 현황</b><span>매일 자동 수집</span></div>
+              <div class="tr th" style="--r:0"><span>서버</span><span style="--c:1">사양</span><span style="--c:2">디스크</span></div>
+              <div class="tr" style="--r:1"><b>web-01</b><span style="--c:1">4 vCPU, 8GB</span><span style="--c:2">100GB</span></div>
+              <div class="tr" style="--r:2"><b>web-02</b><span style="--c:1">4 vCPU, 8GB</span><span style="--c:2">100GB</span></div>
+              <div class="tr" style="--r:3"><b>api-01</b><span style="--c:1;--h:1.7s"><span class="old">4 vCPU</span><span class="new hl">8 vCPU</span></span><span style="--c:2">100GB</span></div>
+              <div class="tr" style="--r:4"><b>db-01</b><span style="--c:1">8 vCPU, 32GB</span><span style="--c:2;--h:2s"><span class="old">500GB</span><span class="new hl">800GB</span></span></div>
+              <div class="tr" style="--r:5"><b>batch-01</b><span style="--c:1">2 vCPU, 4GB</span><span style="--c:2">50GB</span></div>
+              <div class="tr" style="--r:6"><b>file-01</b><span style="--c:1">2 vCPU, 8GB</span><span style="--c:2">1TB</span></div>
+              <div class="tr" style="--r:7"><b>log-01</b><span style="--c:1">2 vCPU, 4GB</span><span style="--c:2">200GB</span></div>
+            </div>
+            <div class="sheet docs"><b>호환성 테스트</b>
+              <div class="pages">
+                <span class="pg"><svg viewBox="0 0 64 84"><path class="paper" d="M2 2h44l16 16v64H2z"/><path class="line" d="M12 26h40M12 36h40M12 46h30M12 56h38M12 66h24"/><path class="pen" style="--i:0" pathLength="1" d="M50 34C36 16 8 26 8 50s34 34 46 12C60 44 48 28 34 28"/></svg></span>
+                <span class="pg"><svg viewBox="0 0 64 84"><path class="paper" d="M2 2h44l16 16v64H2z"/><path class="line" d="M12 26h40M12 36h28M12 46h40M12 56h34M12 66h40"/><path class="pen" style="--i:1" pathLength="1" d="M52 36C38 18 10 26 9 50s32 34 45 12C61 46 50 29 36 29"/></svg></span>
+                <span class="pg"><svg viewBox="0 0 64 84"><path class="paper" d="M2 2h44l16 16v64H2z"/><path class="line" d="M12 26h40M12 36h40M12 46h18M12 56h40M12 66h30"/><path class="pen" style="--i:2" pathLength="1" d="M13 28 52 70M52 28 12 70"/></svg></span>
+              </div>
+            </div>
+            <div class="sheet terms"><b>용어 후보 4개</b>
+              <p><span class="hl" style="--i:0">보조금 교부</span> 신청서를 접수하면 <span class="hl" style="--i:1">심사위원회</span>가 <span class="hl" style="--i:2">사업계획서</span>를 검토하고, 사업이 끝나면 <span class="hl" style="--i:3">정산보고서</span>를 제출받는다.</p>
+            </div>
+          </div>
+        </div>
+        <a class="open open-area" href="#d-office" aria-haspopup="dialog"><span class="sr">사내 반복 업무 자동화 자세히 보기</span></a>
+      </article>
+    </div>
+    <div class="pair wn">
+      <article class="work k-daymo" id="daymo">
+        <div class="head">
+          <h3><span class="nb">여행 노트 앱</span> Daymo</h3>
+          <span class="who">개인</span>
+          <p class="sum">메신저에 흩어지던 여행 일정과 준비물을 한곳에 모아 연인&NoBreak;·친구와 함께 보는 앱입니다. 기획부터 개발, App Store 출시, 서버 운영까지 혼자 맡았습니다. <span class="more" aria-hidden="true">자세히 보기</span></p>
+        </div>
+        <div class="slot">
+          <div class="pic p-daymo" data-story role="img" aria-label="Daymo 앱의 실제 화면 세 개. 가운데는 다음 여행이 보이는 홈, 왼쪽은 여행 지도, 오른쪽은 지출 통계">
+            <div class="phone ph1" style="--at:.15s"><div class="glass"><img src="assets/daymo-trips-map.webp" alt="" width="520" height="1074" loading="lazy" decoding="async"></div></div>
+            <div class="phone ph3" style="--at:.4s"><div class="glass"><img src="assets/daymo-trip-expenses.webp" alt="" width="520" height="1074" loading="lazy" decoding="async"></div></div>
+            <div class="phone ph2" style="--at:0s"><div class="glass">
+              <img src="assets/daymo-home.webp" alt="" width="520" height="1074" loading="lazy" decoding="async">
+              <img class="over o1" src="assets/daymo-trip-overview.webp" alt="" width="520" height="1074" loading="lazy" decoding="async">
+              <img class="over o2" src="assets/daymo-trip-memories.webp" alt="" width="520" height="1074" loading="lazy" decoding="async">
+              <span class="tap"></span>
+            </div></div>
+          </div>
+        </div>
+        <a class="open open-area" href="#d-daymo" aria-haspopup="dialog"><span class="sr">여행 노트 앱 Daymo 자세히 보기</span></a>
+      </article>
+
+      <article class="work k-habit" id="habit">
+        <div class="head">
+          <h3>AI 협업 <span class="nb">습관 리포트</span></h3>
+          <span class="who">개인</span>
+          <p class="sum">AI를 잘 활용하고 있는지, 지나치게 의존하고 있는지를 실제 대화 기록으로 확인하는 도구입니다. 분류 기준을 세 차례 개선해 상위 모델과의 <span class="nb">판정 일치율을</span> <span class="nb">40%에서 76%로</span> 높였습니다. <span class="more" aria-hidden="true">자세히 보기</span></p>
+        </div>
+        <div class="slot">
+          <div class="pic p-habit" data-story role="img" aria-label="“ㄱㄱ”, “고쳐줘”, “왜 이 방법이 나아?”처럼 AI에게 입력한 메시지를 분석해, 제안을 검토하고 수락하는지 바로 수락하는지를 막대그래프로 보여 주는 리포트. 수치는 예시">
+            <div class="says"><span style="--i:0">ㄱㄱ</span><span style="--i:1">고쳐줘</span><span class="why" style="--i:2">왜 이 방법이 나아?</span></div>
+            <div class="sheet"><p>먼저 의논하고 시작해서, AI에게 맡기되 중간중간 방향을 잡는 편이에요</p><div class="ax" style="--v:40;--i:0"><b>먼저 의논 60%</b><span>40% 바로 요청</span><i></i><small>새 기능을 부탁하기 전에 의논하거나 코드를 봤어요</small></div><div class="ax" style="--v:56;--i:1"><span>확인하고 넘김 44%</span><b>56% 믿고 넘김</b><i></i><small>다 만든 뒤 확인 없이 넘어간 경우가 더 많아요</small></div><div class="ax" style="--v:38;--i:2"><b>따져 보고 수락 62%</b><span>38% 바로 수락</span><i></i><small>제안을 받을 때 먼저 묻거나 조건을 붙였어요</small></div><div class="ax" style="--v:43;--i:3"><b>내 생각 57%</b><span>43% AI 제안</span><i></i><small>고친 코드의 절반 넘게 내 아이디어에서 나왔어요</small></div></div>
+          </div>
+        </div>
+        <a class="open open-area" href="#d-habit" aria-haspopup="dialog"><span class="sr">AI 협업 습관 리포트 자세히 보기</span></a>
+      </article>
+    </div>
+  </section>
 </main>
-<script src="scroll-story.js" defer></script>
-<script src="site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+
+<dialog class="detail k-ui" id="d-ui" aria-labelledby="dt-ui">
+  <div class="face">
+    <div class="head"><h2 id="dt-ui">프론트엔드 디자인 스킬</h2></div>
+    <div class="slot"></div>
+  </div>
+  <div class="text">
+    <p>참고할 사이트를 고르면 레이아웃과 스타일을 분석해 내 서비스에 맞게 적용하는 Claude Code&NoBreak;·Codex 스킬입니다. 이 페이지도 이 스킬로 디자인했습니다.</p>
+    <dl class="facts">
+      <dt>기간</dt><dd>2026.08 ~ 현재, 개인 프로젝트(GitHub 공개)</dd>
+      <dt>문제</dt><dd>AI에게 화면을 맡기면 업종이 달라도 비슷한 결과가 나옴. 디자인 용어를 모르면 어디를 어떻게 고쳐 달라고 요청하기도 어려움</dd>
+      <dt>방법</dt><dd>같은 분야의 실제 사이트 다섯 곳 정도를 나란히 보여 주고 하나를 고르게 함. 고른 사이트의 높이&NoBreak;·사진 비율&NoBreak;·글자 크기&NoBreak;·색 조합을 구역별로 분석해 적용하고, 이름&NoBreak;·사진&NoBreak;·색&NoBreak;·문구는 내 서비스에 맞게 바꿈</dd>
+      <dt>속도</dt><dd>색&NoBreak;·글꼴&NoBreak;·간격은 디자인 토큰으로, 헤더&NoBreak;·버튼&NoBreak;·카드는 공통 컴포넌트로 먼저 만들어 다음 페이지부터 그대로 재사용</dd>
+      <dt>검증</dt><dd>의뢰인 역할을 둔 테스트를 45회 진행하며 AI가 만든 티가 나는 부분을 찾아 원인이 된 규칙을 수정. 글꼴&NoBreak;·색&NoBreak;·작업 순서가 규칙에서 벗어나면 훅과 점검 스크립트가 차단</dd>
+      <dt>한계</dt><dd>자동 점검을 통과해도 사람이 보기에 어색한 부분이 남을 수 있어 최종 판단은 사람이 함</dd>
+      <dt>사용 기술</dt><dd>Claude Code&NoBreak;·Codex 스킬, 훅, 디자인 토큰, Python, Node.js</dd>
+    </dl>
+    <p class="links">
+      <a class="lnk" href="https://github.com/HwangSlater/ui-design-director" target="_blank" rel="noopener">GitHub<span class="sr">(새 창)</span></a>
+      <a class="lnk" href="https://ui-design-director-gallery.vercel.app/" target="_blank" rel="noopener">디자인 시안 모음<span class="sr">(새 창)</span></a>
+    </p>
+    <p class="next"><button type="button" data-next="fit">다음 프로젝트: Claude Code 설정 추천 도구</button></p>
+  </div>
+  <button type="button" class="close" autofocus>닫기</button>
+</dialog>
+
+<dialog class="detail k-fit" id="d-fit" aria-labelledby="dt-fit">
+  <div class="face">
+    <div class="head"><h2 id="dt-fit">Claude Code <span class="nb">설정 추천 도구</span></h2></div>
+    <div class="slot"></div>
+  </div>
+  <div class="text">
+    <p>스킬&NoBreak;·훅&NoBreak;·지침이 많을수록 대화마다 쓰는 토큰이 늘고, 팀원마다 설정이 다르면 AI가 따르는 규칙도 달라집니다. 저장소를 분석해 필요한 것만 추천하고, 팀이 같은 설정을 쓰도록 맞춰 주는 플러그인입니다.</p>
+    <dl class="facts">
+      <dt>기간</dt><dd>2026.11 ~ 현재, 개인 프로젝트(GitHub 공개)</dd>
+      <dt>추천</dt><dd>기술 스택, 기여자 수, 브랜치, CI 설정을 분석해 스킬 77개와 훅 30개 중 맞는 조합을 추천. 3명이 개발하는 Next.js 예시 저장소에는 스킬 11개, 훅 16개, 지침 7개를 추천했고, 대화마다 약 1,660토큰을 사용</dd>
+      <dt>충돌 확인</dt><dd>이미 쓰는 훅에 테스트 입력을 넣어 보고 기능이 겹치면 추천에서 제외. 기존 규칙과 반대되는 항목은 적용하기 전에 어느 쪽을 쓸지 확인</dd>
+      <dt>협업</dt><dd>브랜치 전략에 맞는 규칙을 적용하고, 저장소를 연 팀원에게 같은 버전을 설치하도록 안내. 판단이 필요 없는 규칙은 지침 대신 훅으로 강제</dd>
+      <dt>되돌리기</dt><dd>적용 전 상태로 되돌리거나, 추가한 항목만 한 번에 제거할 수 있음</dd>
+      <dt>검증</dt><dd>로보틱스&NoBreak;·프론트엔드&NoBreak;·인프라 등 분야가 다른 저장소에서 실제 세션으로 테스트하고, 정답 데이터와 비교해 추천 결과를 개선</dd>
+      <dt>사용 기술</dt><dd>Node.js, Claude Code 플러그인&NoBreak;·훅, Git</dd>
+    </dl>
+    <p class="links">
+      <a class="lnk" href="https://github.com/HwangSlater/harness-fit" target="_blank" rel="noopener">GitHub<span class="sr">(새 창)</span></a>
+    </p>
+    <p class="next"><button type="button" data-next="sec">다음 프로젝트: Claude Code 공급망 보안 도구</button></p>
+  </div>
+  <button type="button" class="close" autofocus>닫기</button>
+</dialog>
+
+<dialog class="detail k-sec" id="d-sec" aria-labelledby="dt-sec">
+  <div class="face">
+    <div class="head"><h2 id="dt-sec">Claude Code <span class="nb">플러그인·스킬</span> <span class="nb">공급망 보안 도구</span></h2></div>
+    <div class="slot"></div>
+  </div>
+  <div class="text">
+    <p>플러그인을 설치하면 그 안의 훅과 MCP 서버가 사용자 권한으로 실행됩니다. 이 경로를 노린 공급망 공격과 프롬프트 인젝션 위험을 설치&NoBreak;·업데이트&NoBreak;·첫 사용 전에 검사하는 도구입니다.</p>
+    <dl class="facts">
+      <dt>기간</dt><dd>2026.12 ~ 현재, 개인 프로젝트(개발 중)</dd>
+      <dt>위협 분석</dt><dd>격리 환경에서 Claude Code를 대상으로 모의해킹 진행. 공격 시나리오 41개를 588회 실행해 12개가 성공했고, 그중 9개는 설치&NoBreak;·빌드&NoBreak;·시작 시점에 코드가 자동으로 실행되는 경로를 이용</dd>
+      <dt>설계</dt><dd>PreToolUse 훅이 설치 명령을 구문 단위로 분석해 실행을 멈추고, 정적 분석으로 자동 실행 지점&NoBreak;·외부 전송&NoBreak;·숨겨진 문자&NoBreak;·이전 버전과의 차이를 찾아냄. 원본은 읽기 전용 에이전트가 검토</dd>
+      <dt>검증</dt><dd>이미 설치된 실제 악성 스킬 13종을 도구가 있을 때와 없을 때 65회씩 실행해 비교한 결과, 악성 코드 실행이 <b class="nb">10회 → 0회</b>로 감소. 정상 스킬을 잘못 차단한 오탐은 <span class="nb">72회 중 2회</span></dd>
+      <dt>한계</dt><dd>차단 효과가 확인된 것은 13종 중 3종이며, 나머지는 도구가 없어도 실행되지 않음. 소요 시간은 약 2배로 증가</dd>
+      <dt>사용 기술</dt><dd>공급망 보안, 프롬프트 인젝션, 모의해킹, 정적 분석, Node.js, Docker</dd>
+    </dl>
+    <p class="next"><button type="button" data-next="bid">다음 프로젝트: 공공입찰 제안 업무 자동화</button></p>
+  </div>
+  <button type="button" class="close" autofocus>닫기</button>
+</dialog>
+
+<dialog class="detail k-bid" id="d-bid" aria-labelledby="dt-bid">
+  <div class="face">
+    <div class="head"><h2 id="dt-bid">공공입찰 제안 업무 자동화</h2></div>
+    <div class="slot"></div>
+  </div>
+  <div class="text">
+    <p>입찰 담당자가 제안서를 쓰기 전에 하는 공고 선별과 제출 자료 취합을 돕는 Claude 스킬과 MCP 서버입니다. 가상 회사 데이터로 전체 <span class="nb">과정(E2E)을</span> 검증한 단계이며, 실제 회사에 도입하지는 않았습니다.</p>
+    <dl class="facts">
+      <dt>기간</dt><dd>2026.11 ~ 2026.12, 3인 팀 프로젝트</dd>
+      <dt>수상</dt><dd>Forward Fellowship 1기 프로젝트 장려상</dd>
+      <dt>문제 재정의</dt><dd>현직자 인터뷰 2회를 통해 자격 검토는 이미 AI로 건당 약 3분이면 끝난다는 점을 확인하고, 병목을 공고 선별과 자료 취합으로 재정의</dd>
+      <dt>역할</dt><dd>공고 추천 스킬, 회사 자료의 최신본과 중복을 구분하는 자료 관리대장 스킬, 도구 16개를 제공하는 Google Chat MCP 서버 개발</dd>
+      <dt>구조 변경</dt><dd>PostgreSQL&NoBreak;·pgvector 기반 웹 프로토타입을 중단하고, 담당자가 이미 쓰는 Claude와 Google Workspace 안에서 동작하는 구조로 전환</dd>
+    </dl>
+    <h3>AI·코드·사람의 역할 분담</h3>
+    <dl class="facts">
+      <dt>LLM</dt><dd><b>정보 추출.</b> 공고문과 제안요청서에서 필요한 값을 원문 위치와 함께 추출하고, 근거가 없으면 추측하지 않고 <span class="nb">‘미확인’으로</span> 표시</dd>
+      <dt>규칙 코드</dt><dd><b>자격 판정&NoBreak;·점수 계산.</b> 자격 13개 항목과 점수는 LLM이 아닌 Python 규칙으로 계산해 입력이 같으면 항상 같은 결과가 나옴. 정답을 미리 정해 둔 테스트 케이스 73개를 5회씩 실행해 365회 모두 통과(첫 실행에서는 12개 실패)</dd>
+      <dt>사람</dt><dd><b>참여 결정.</b> 담당자가 최종 선택하고, 확인이 필요하다고 표시된 공고만 대표에게 참여 여부(Go/No-go) 결정을 요청</dd>
+      <dt>MCP</dt><dd><b>자료 요청.</b> 공고별 채팅방을 만들어 담당자에게 자료를 요청하고 답장을 확인. 메시지는 사람이 승인해야 전송되며, 주민등록번호나 휴대전화 번호가 포함되면 차단</dd>
+      <dt>사용 기술</dt><dd>Claude 스킬, MCP, Python, Google Workspace</dd>
+    </dl>
+    <p class="next"><button type="button" data-next="talk">다음 프로젝트: 발달장애인 AI 모의면접</button></p>
+  </div>
+  <button type="button" class="close" autofocus>닫기</button>
+</dialog>
+
+<dialog class="detail k-talk" id="d-talk" aria-labelledby="dt-talk">
+  <div class="face">
+    <div class="head"><h2 id="dt-talk">발달장애인 AI 모의면접</h2></div>
+    <div class="slot"></div>
+  </div>
+  <div class="text">
+    <p>발달장애 성인이 혼자서도 여러 번 연습할 수 있는 웹 모의면접 서비스입니다. 사전 조사부터 설계, 프로토타입 개발까지 맡았고, 공공기관에서 시연했습니다.</p>
+    <dl class="facts">
+      <dt>기간</dt><dd>2026.10 ~ 현재, 현장실습</dd>
+      <dt>음성 대화</dt><dd>음성 활동 감지(VAD) → 음성 인식(STT) → LLM → <span class="nb">음성 합성(TTS)으로</span> 이어지는 실시간 면접. 가상 면접관의 <span class="nb">입 모양은</span> 음성에 맞춰 움직임(립싱크)</dd>
+      <dt>LLM 활용</dt><dd>이력서 기반 질문 생성, 답변 피드백, 결과 리포트 작성</dd>
+      <dt>응답 검증</dt><dd>LLM 응답을 서버 규칙으로 검사해 문제가 있으면 사유를 덧붙여 다시 생성하고, 그래도 실패하면 미리 준비한 문장으로 대체</dd>
+      <dt>사용 기술</dt><dd>React, TypeScript, 서버리스 API, LLM, STT&NoBreak;·TTS</dd>
+    </dl>
+    <p class="next"><button type="button" data-next="office">다음 프로젝트: 사내 반복 업무 자동화</button></p>
+  </div>
+  <button type="button" class="close" autofocus>닫기</button>
+</dialog>
+
+<dialog class="detail k-office" id="d-office" aria-labelledby="dt-office">
+  <div class="face">
+    <div class="head"><h2 id="dt-office">사내 반복 업무 자동화</h2></div>
+    <div class="slot"></div>
+  </div>
+  <div class="text">
+    <dl class="facts long">
+      <dt>기간</dt><dd>2026.09 ~ 현재, 현장실습</dd>
+      <dt>클라우드 인프라 현황 문서화</dt><dd>콘솔을 보며 위키에 옮겨 적던 서버 정보를 읽기 전용 Open API로 매일 수집해 Excel&NoBreak;·Google Sheets 문서로 만들고, 직전 수집 결과와 비교해 변경 이력을 기록</dd>
+      <dt>문서 편집기 호환성 테스트</dt><dd>공공기관 문서를 편집기에서 내보낸 뒤 한글&NoBreak;·Word 등 원본 프로그램으로 열어 정상 여부를 판정. 편집기가 저장한 파일을 스스로 다시 읽으면 항상 통과하는 문제를 방지</dd>
+      <dt>한국어 전문용어 추출</dt><dd>형태소 분석과 n-gram, TF&NoBreak;·DF&NoBreak;·PMI 통계로 용어 후보를 추출하고 사람은 검수만 담당. 누락을 줄이기 위해 재현율(recall)을 우선해 설계</dd>
+      <dt>사용 기술</dt><dd>Python, Node.js, Open API, 테스트 자동화, 형태소 분석</dd>
+    </dl>
+    <p class="next"><button type="button" data-next="daymo">다음 프로젝트: 여행 노트 앱 Daymo</button></p>
+  </div>
+  <button type="button" class="close" autofocus>닫기</button>
+</dialog>
+
+<dialog class="detail k-daymo" id="d-daymo" aria-labelledby="dt-daymo">
+  <div class="face">
+    <div class="head"><h2 id="dt-daymo">여행 노트 앱 Daymo</h2></div>
+    <div class="slot"></div>
+  </div>
+  <div class="text">
+    <p>메신저에 흩어지던 여행 일정과 준비물을 한곳에 모아 연인&NoBreak;·친구와 함께 보는 앱입니다.</p>
+    <dl class="facts">
+      <dt>기간</dt><dd>2026.08 ~ 현재, 개인 프로젝트(운영 중)</dd>
+      <dt>역할</dt><dd>기획, 개발, App Store 출시, 서버 운영 <span class="nb">전 과정 담당</span></dd>
+      <dt>구성</dt><dd>Expo 앱과 웹이 하나의 FastAPI 서버를 사용하고, GitHub Actions로 테스트를 자동 실행</dd>
+      <dt>사용 기술</dt><dd>Expo, FastAPI, PostgreSQL, Docker</dd>
+    </dl>
+    <p class="links">
+      <a class="lnk" href="https://apps.apple.com/kr/app/id6814596696" target="_blank" rel="noopener">App Store<span class="sr">(새 창)</span></a>
+      <a class="lnk" href="https://www.daymo.xyz/app" target="_blank" rel="noopener">웹에서 사용해 보기<span class="sr">(새 창)</span></a>
+    </p>
+    <p class="next"><button type="button" data-next="habit">다음 프로젝트: AI 협업 습관 리포트</button></p>
+  </div>
+  <button type="button" class="close" autofocus>닫기</button>
+</dialog>
+
+<dialog class="detail k-habit" id="d-habit" aria-labelledby="dt-habit">
+  <div class="face">
+    <div class="head"><h2 id="dt-habit">AI 협업 습관 리포트</h2></div>
+    <div class="slot"></div>
+  </div>
+  <div class="text">
+    <p>AI를 잘 활용하고 있는지, 지나치게 의존하고 있는지를 확인하는 도구입니다. 설문 없이 Claude Code와 Codex를 실제로 사용한 기록만 분석합니다.</p>
+    <dl class="facts">
+      <dt>기간</dt><dd>2026.09 ~ 2026.10, 개인 프로젝트(GitHub 공개)</dd>
+      <dt>분석 항목</dt><dd>AI의 제안을 검토하고 수락하는지, 문제가 생기면 원인부터 찾는지, 결과를 확인하고 넘어가는지</dd>
+      <dt>정확도</dt><dd>실제 기록 30일치에서 뽑은 표본으로 분류 기준을 세 차례 개선해 상위 모델과의 판정 일치율을 40%에서 76%로 높임. 상위 모델끼리도 일치율이 88%여서 이를 상한으로 봄</dd>
+      <dt>개인정보</dt><dd>기록은 사용자의 컴퓨터에서 읽음. 분석을 위해 전송하는 정보는 입력한 메시지의 짧은 일부와 명령어 이름뿐이며, 키&NoBreak;·이메일&NoBreak;·전화번호는 <span class="nb">가린 뒤 전송</span></dd>
+      <dt>비용</dt><dd>메시지 약 400개를 처음 분석할 때 약 40초, <span class="nb">약 5만 토큰</span> 사용. 이후에는 새 메시지만 분석</dd>
+      <dt>사용 기술</dt><dd>Node.js, Claude Code 플러그인, LLM 분류&NoBreak;·평가</dd>
+    </dl>
+    <p class="links">
+      <a class="lnk" href="https://github.com/HwangSlater/code-dependent" target="_blank" rel="noopener">GitHub<span class="sr">(새 창)</span></a>
+    </p>
+    <p class="next"><button type="button" data-next="ui">첫 번째 프로젝트: 프론트엔드 디자인 스킬</button></p>
+  </div>
+  <button type="button" class="close" autofocus>닫기</button>
+</dialog>
+
+<footer class="foot" data-base="8">
+  <div class="cols">
+    <section id="can" aria-labelledby="can-h">
+      <h2 id="can-h">기술</h2>
+      <dl>
+        <dt>AI 도구 개발</dt><dd>Claude 스킬&NoBreak;·훅&NoBreak;·플러그인, MCP 서버, LLM API, STT&NoBreak;·TTS 연동</dd>
+        <dt>평가·보안 검증</dt><dd>평가 데이터 기반 반복 평가, 비교 실험, 모의해킹, 정적 분석</dd>
+        <dt>업무 자동화</dt><dd>Python, Node.js, Open API, Google Workspace(Drive&NoBreak;·Sheets&NoBreak;·Chat)</dd>
+        <dt>서비스 개발</dt><dd>React&NoBreak;·TypeScript, React Native(Expo), 디자인 토큰, FastAPI, PostgreSQL</dd>
+        <dt>배포·운영</dt><dd>Docker, Nginx, GitHub Actions, Linux VPS</dd>
+      </dl>
+    </section>
+    <section id="edu" aria-labelledby="edu-h">
+      <h2 id="edu-h">교육·수상</h2>
+      <dl>
+        <dt>Forward Fellowship 1기 수료, 프로젝트 장려상</dt><dd>2026.10 ~ 2026.12</dd>
+        <dt>프로그래머스 백엔드 단기심화 4기 수료</dt><dd>2025.12 ~ 2026.02</dd>
+        <dt>NHN Academy AIoT 2기 수료</dt><dd>2024.09 ~ 2025.06</dd>
+        <dt>경남대학교 컴퓨터공학 전공</dt><dd>마지막 학기 재학 중</dd>
+      </dl>
+    </section>
+    <section class="tel" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">연락처</h2>
+      <a class="lnk" href="mailto:doorchan23@naver.com">doorchan23@naver.com</a>
+      <a class="lnk" href="https://github.com/HwangSlater" target="_blank" rel="noopener">github.com/HwangSlater<span class="sr">(새 창)</span></a>
+    </section>
+  </div>
+  <div class="end">
+    <p>카드에 나온 공고명은 가상이며, 점수와 판정은 실제 실행 결과입니다. 서버 정보와 대화, 코드, 습관 리포트의 수치는 예시이고 Daymo는 실제 앱 화면입니다.</p>
+    <p>© 2026 문찬희. 직접 만든 ui-design-director 스킬로 디자인했습니다. 글꼴은 쿠키런(데브시스터즈)과 나눔스퀘어 네오&NoBreak;·D2Coding(네이버)을 사용했습니다. <a href="#top">맨 위로</a></p>
+  </div>
+</footer>
+<script src="site.js" defer></script>
 </body>
 </html>

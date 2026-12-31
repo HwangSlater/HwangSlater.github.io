@@ -1,7 +1,15 @@
 # 문찬희 자기소개 사이트
 
-백엔드 · AX 개발자 문찬희의 한 페이지 자기소개입니다. https://hwangslater.github.io
+AX 개발자 문찬희의 한 페이지 자기소개입니다. https://hwangslater.github.io
 
-- 빌드 없는 정적 HTML·CSS·JS. GitHub Pages 가 저장소 맨 위를 그대로 보여 준다.
-- 디자인은 직접 만든 [ui-design-director](https://github.com/HwangSlater/ui-design-director) 스킬로 정했다 — 뼈대 비교 → 색 비교 → 배치 시안 → 완성 시안. 결정과 까닭은 [DESIGN.md](DESIGN.md), 페이지 계획은 [SITE-PLAN.md](SITE-PLAN.md).
-- 값(색·글자·간격·움직임)은 `tokens.css`, 부품은 `components.css`, 움직임과 탭 따라가기는 `site.js`.
+빌드 없는 정적 HTML·CSS·JS 이고, GitHub Pages 가 저장소 맨 위를 그대로 보여 줍니다.
+
+| 파일 | 내용 |
+|---|---|
+| `index.html`, `404.html` | 글과 구조 |
+| `tokens.css` | 색·글자·간격·움직임 값 |
+| `components.css`, `detail.css` | 헤더·버튼·쪽지·카드, 상세 창 |
+| `pictures.css`, `stories.css` | 카드 속 그림의 마지막 모습, 움직이는 순서 |
+| `site.js` | 움직임 켜기, 상세 창 |
+
+디자인은 직접 만든 [ui-design-director](https://github.com/HwangSlater/ui-design-director) 스킬로 정했습니다. 규칙과 용어는 [DESIGN.md](DESIGN.md), 페이지 계획은 [SITE-PLAN.md](SITE-PLAN.md)에 있습니다.
