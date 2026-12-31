@@ -124,6 +124,12 @@
 /* 7 설정 추천: 필요한 것만 목록에 남고 나머지는 떨어진다 */
 .p-fit { --lh: 2.125rem; }
 .p-fit .read { position: absolute; left: var(--p-card); right: var(--p-card); top: 0; display: flex; justify-content: space-between; font: 700 var(--t-pic-s)/1.5 var(--f-code); white-space: nowrap; }
+/* 로고는 줄에 자리가 있을 때만: 좁으면 글자만, 조금 넓으면 로고 셋, 넉넉하면 넷 */
+.p-fit .read { container: read / inline-size; }
+.p-fit .read span { display: flex; align-items: center; gap: 0.25rem; }
+.p-fit .read .ic { --s-ic: 1.1em; display: none; }
+@container read (min-width: 18.75rem) { .p-fit .read span:not(:last-child) .ic { display: block; } }
+@container read (min-width: 21.5rem) { .p-fit .read span { gap: 0.3125rem; } .p-fit .read .ic { --s-ic: 1.25em; display: block; } }
 .p-fit .base { left: var(--p-card); right: var(--p-card); top: 2.125rem; height: calc(2.875rem + var(--lh) * 5 + 0.625rem); padding: 0.75rem 1.125rem; font-size: var(--t-note); }
 /* 고른 이유: 자리가 날 때만 오른쪽에 */
 .p-fit .base { display: grid; grid-template: 2.125rem / 1fr auto; grid-auto-rows: var(--lh); }
